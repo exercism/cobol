@@ -8,7 +8,7 @@ TestCase "test_no_matches",
     MOVE "zombies" TO WS-CANDIDATES(3)
     MOVE "pants" TO WS-CANDIDATES(4)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_detect_two_anagrams",
     MOVE "solemn" TO WS-SUBJECT
@@ -25,7 +25,7 @@ TestCase "test_does_not_detect_anagram_subsets",
     MOVE "dog" TO WS-CANDIDATES(1)
     MOVE "goody" TO WS-CANDIDATES(2)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_detects_anagram",
     MOVE "listen" TO WS-SUBJECT
@@ -62,7 +62,7 @@ TestCase "test_does_not_detect_non_anagrams_with_identical_checksum",
     MOVE 1 TO WS-CANDIDATES-COUNT
     MOVE "last" TO WS-CANDIDATES(1)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_detects_anagrams_case_insensitively",
     MOVE "Orchestra" TO WS-SUBJECT
@@ -98,35 +98,35 @@ TestCase "test_does_not_detect_an_anagram_if_the_original_word_is_repeated",
     MOVE "Go" TO WS-CANDIDATES(2)
     MOVE "GO" TO WS-CANDIDATES(3)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_anagrams_must_use_all_letters_exactly_once",
     MOVE "tapper" TO WS-SUBJECT
     MOVE 1 TO WS-CANDIDATES-COUNT
     MOVE "patter" TO WS-CANDIDATES(1)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_words_are_not_anagrams_of_themselves",
     MOVE "BANANA" TO WS-SUBJECT
     MOVE 1 TO WS-CANDIDATES-COUNT
     MOVE "BANANA" TO WS-CANDIDATES(1)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_words_are_not_anagrams_of_themselves_even_if_letter_case_is_partially_different",
     MOVE "BANANA" TO WS-SUBJECT
     MOVE 1 TO WS-CANDIDATES-COUNT
     MOVE "Banana" TO WS-CANDIDATES(1)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_words_are_not_anagrams_of_themselves_even_if_letter_case_is_completely_different",
     MOVE "BANANA" TO WS-SUBJECT
     MOVE 1 TO WS-CANDIDATES-COUNT
     MOVE "banana" TO WS-CANDIDATES(1)
     PERFORM FIND-ANAGRAMS
-    EXPECT WS-RESULT-LIST = ""
+    EXPECT WS-RESULT-LIST = SPACE
 
 TestCase "test_words_other_than_themselves_can_be_anagrams",
     MOVE "LISTEN" TO WS-SUBJECT
