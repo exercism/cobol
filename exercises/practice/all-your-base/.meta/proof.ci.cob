@@ -34,27 +34,27 @@
       * check for errors
            IF WS-INPUTBASE < 2
                MOVE "input base must be >= 2" TO WS-ERROR
-               GOBACK
+               EXIT PARAGRAPH
            ELSE IF WS-OUTPUTBASE < 2 
                MOVE "output base must be >= 2" TO WS-ERROR
-               GOBACK               
+               EXIT PARAGRAPH
            END-IF.
            PERFORM VARYING COUNTER FROM 1 BY 1 UNTIL COUNTER = IDX
                IF Taulukko(COUNTER) IS GREATER 
                  THAN OR EQUAL TO WS-INPUTBASE
                    MOVE "all digits must satisfy 0 <= d < input base"
                     TO WS-ERROR
-                   GOBACK
+                   EXIT PARAGRAPH
                ELSE IF Taulukko(COUNTER) < 0
                    MOVE "all digits must satisfy 0 <= d < input base"
                     TO WS-ERROR
-                   GOBACK
+                   EXIT PARAGRAPH
                END-IF
                COMPUTE NUM3 = NUM3 + Taulukko(COUNTER)
            END-PERFORM.
            IF NUM3 = 0
                MOVE 0 TO WS-RESULT
-               GOBACK
+               EXIT PARAGRAPH
            END-IF.   
            MOVE SPACES TO WS-DIGITS.
            MOVE 1 TO IDX.
