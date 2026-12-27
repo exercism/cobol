@@ -39,6 +39,13 @@
                MOVE "output base must be >= 2" TO WS-ERROR
                EXIT PARAGRAPH
            END-IF.
+           MOVE 0 TO COUNTER.
+           INSPECT WS-DIGITS TALLYING COUNTER FOR ALL "-".
+           IF COUNTER > 0
+               MOVE "all digits must satisfy 0 <= d < input base"
+                TO WS-ERROR
+               EXIT PARAGRAPH
+           END-IF.
            PERFORM VARYING COUNTER FROM 1 BY 1 UNTIL COUNTER = IDX
                IF Taulukko(COUNTER) IS GREATER 
                  THAN OR EQUAL TO WS-INPUTBASE
