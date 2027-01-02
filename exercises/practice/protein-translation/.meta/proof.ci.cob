@@ -63,6 +63,7 @@
 
  
        TRANSLATE-RNA.           
+           MOVE 1 TO INDX.
            PERFORM UNTIL WS-INPUT = " "
               MOVE WS-INPUT(1:3) TO PROT
               PERFORM CHECK-CODON
@@ -72,15 +73,15 @@
                     MOVE "Invalid codon" TO WS-ERROR
                     MOVE SPACES TO TEMP
                     MOVE SPACES TO WS-PROTEIN 
-                    GOBACK
+                    EXIT PARAGRAPH
                  WHEN " "
                     MOVE TEMP TO WS-PROTEIN  
                     MOVE SPACES TO TEMP
-                    GOBACK
+                    EXIT PARAGRAPH
                  WHEN "STOP"
                     MOVE TEMP TO WS-PROTEIN 
                     MOVE SPACES TO TEMP
-                    GOBACK
+                    EXIT PARAGRAPH
                  WHEN OTHER 
                     IF INDX > 1
                        MOVE "," TO TEMP(INDX:1)
